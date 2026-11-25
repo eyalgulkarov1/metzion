@@ -41,6 +41,9 @@ public class MainActivity extends AppCompatActivity {
         Button btnReport = findViewById(R.id.btnReport);
         Button btnCallOffice = findViewById(R.id.btnCallOffice);
 
+
+
+
         // TODO 4: btnReport פותח את ReportActivity דרך reportLauncher.launch(new Intent(this, ReportActivity.class))
 
         // TODO 5: שלושה Intents מרומזים, דרך IntentHelper
@@ -54,8 +57,20 @@ public class MainActivity extends AppCompatActivity {
     // TODO 6: מציגים את המצב הנוכחי. מקרה קצה: עוד אין דיווחים
     private void refresh() {
         FoundItem latest = ItemRepository.getLatest();
-        // tvCount = "דווחו X מציאות" (ItemRepository.size)
-        // latest == null -> tvLatest = "עוד אין דיווחים...", ולכבות את btnNavigate ו-btnShare (setEnabled(false))
+
+        tvCount.setText("report" + ItemRepository.size() + "fouditem");
+        if(latest == null)
+        {
+            tvLatest.setText("עוד אין דיווחים...");
+            btnShare.setEnabled(false);
+            btnNavigate.setEnabled(false);
+        }
+        else
+        {
+            tvLatest.setText(latest.getTitle() +"\n" + latest.getLocation() +""+ latest.getTimeText());
+            btnShare.setEnabled(true);
+            btnNavigate.setEnabled(true);
+        }
         // אחרת -> tvLatest = שם, מקום ושעה של האחרונה, ולהדליק את שני הכפתורים
     }
 }
