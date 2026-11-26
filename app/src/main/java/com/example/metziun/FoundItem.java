@@ -3,7 +3,6 @@ package com.example.metziun;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.Locale;
-
 // מציאה אחת. מחלקה רגילה, כמו ב-C#. בכל שלב של הפרויקט היא תקבל עוד שדות
 public class FoundItem {
 

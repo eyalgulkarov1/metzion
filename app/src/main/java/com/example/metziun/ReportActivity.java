@@ -8,12 +8,10 @@ import android.widget.EditText;
 import androidx.appcompat.app.AppCompatActivity;
 
 public class ReportActivity extends AppCompatActivity {
-
     // המפתחות של הפתק. static final = const ב-C#
     public static final String EXTRA_TITLE = "title";
     public static final String EXTRA_LOCATION = "location";
     public static final String EXTRA_PHONE = "phone";
-
     private EditText etTitle;
     private EditText etLocation;
     private EditText etPhone;
