@@ -10,6 +10,8 @@ import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
 
+import javax.xml.transform.Result;
+
 public class MainActivity extends AppCompatActivity {
 
     // הטלפון של מזכירות בית הספר. להחליף במספר אמיתי
@@ -23,6 +25,25 @@ public class MainActivity extends AppCompatActivity {
     // TODO 3: Intent מפורש + תוצאה. מסך הדיווח מחזיר את פרטי המציאה
     private final ActivityResultLauncher<Intent> reportLauncher =
             registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), result -> {
+                if(result.getResultCode() == RESULT_OK && result.getData() != null)
+                {
+                    Intent data = result.getData();
+                    String location = data.getStringExtra(ReportActivity.EXTRA_LOCATION);
+                    String title = data.getStringExtra(ReportActivity.EXTRA_TITLE);
+                    String phone = data.getStringExtra(ReportActivity.EXTRA_PHONE);
+
+                    FoundItem item = new FoundItem(title, location, phone);
+                    ItemRepository.add(item);
+                    refresh();
+                }
+                else
+                {
+                    int duration = Toast.LENGTH_LONG;
+                    Toast toast = Toast.makeText(this, "הדיווח בוטל", duration);
+                    toast.show();
+
+                }
+
                 // RESULT_OK ו-getData לא null -> ליצור FoundItem משלושת ה-extras,
                 //   ItemRepository.add, refresh() ו-Toast "הדיווח נוסף"
                 // אחרת (ביטול או כפתור חזור) -> Toast "הדיווח בוטל"
@@ -46,10 +67,24 @@ public class MainActivity extends AppCompatActivity {
 
         // TODO 4: btnReport פותח את ReportActivity דרך reportLauncher.launch(new Intent(this, ReportActivity.class))
 
+        btnReport.setOnClickListener(view -> reportLauncher.launch(new Intent(this, ReportActivity.class)));
+
         // TODO 5: שלושה Intents מרומזים, דרך IntentHelper
         //   btnCallOffice -> IntentHelper.dial עם OFFICE_PHONE
         //   btnNavigate -> IntentHelper.navigate עם המקום של ItemRepository.getLatest() (לבדוק שלא null)
         //   btnShare -> IntentHelper.share עם toShareText של האחרונה (לבדוק שלא null)
+
+        btnCallOffice.setOnClickListener(view -> IntentHelper.dial(this, OFFICE_PHONE));
+        btnNavigate.setOnClickListener(view -> {FoundItem latest = ItemRepository.getLatest();
+            if (latest != null) {
+                IntentHelper.navigate(this, latest.getLocation());
+            }
+        });
+        btnShare.setOnClickListener(view -> {FoundItem latest = ItemRepository.getLatest();
+            if (latest != null) {
+                IntentHelper.share(this, latest.toShareText());
+            }
+        });
 
         refresh();
     }
@@ -58,7 +93,7 @@ public class MainActivity extends AppCompatActivity {
     private void refresh() {
         FoundItem latest = ItemRepository.getLatest();
 
-        tvCount.setText("report" + ItemRepository.size() + "fouditem");
+        tvCount.setText("דווחו" +" "+ ItemRepository.size() +" "+ "מציאות");
         if(latest == null)
         {
             tvLatest.setText("עוד אין דיווחים...");
@@ -67,7 +102,7 @@ public class MainActivity extends AppCompatActivity {
         }
         else
         {
-            tvLatest.setText(latest.getTitle() +"\n" + latest.getLocation() +""+ latest.getTimeText());
+            tvLatest.setText(latest.getTitle() +" " + latest.getLocation() +""+ latest.getTimeText());
             btnShare.setEnabled(true);
             btnNavigate.setEnabled(true);
         }
