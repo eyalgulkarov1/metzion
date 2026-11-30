@@ -37,6 +37,38 @@
             android:hint="הטלפון שלכם (לא חובה)"
             android:inputType="phone" />
 
+        <ImageView
+            android:id="@+id/ivPhoto"
+            android:layout_width="180dp"
+            android:layout_height="180dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="16dp"
+            android:background="#E7E0EC"
+            android:contentDescription="תמונת הפריט"
+            android:scaleType="centerCrop"
+            android:src="@android:drawable/ic_menu_camera" />
+
+        <TextView
+            android:id="@+id/tvPhotoStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:gravity="center"
+            android:text="תמונה עוזרת לבעלים לזהות את הפריט" />
+
+        <Button
+            android:id="@+id/btnPhoto"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="צלם את הפריט" />
+
+        <Button
+            android:id="@+id/btnSettings"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="פתח הגדרות הרשאות"
+            android:visibility="gone" />
+
         <Button
             android:id="@+id/btnSave"
             android:layout_width="match_parent"
